@@ -173,7 +173,11 @@ def process_log(log, settings=None):
 	columns = json.loads(log.payload or "{}")
 	try:
 		timestamp = parse_timestamp(columns.get(settings.time_field))
-		log_type = map_log_type(columns.get(settings.kennung_field), settings.in_values, settings.out_values)
+		kennung = columns.get(settings.kennung_field)
+		log_type = map_log_type(kennung, settings.in_values, settings.out_values)
+		if not log_type:
+			# Only Kommen/Gehen are booked; anything else (e.g. Pause) is rejected.
+			raise ValueError(f"Kennung {kennung!r} ist weder Kommen noch Gehen")
 		badge = (columns.get(settings.badge_field) or "").strip()
 		if not badge:
 			raise ValueError(f"Feld {settings.badge_field} ist leer")

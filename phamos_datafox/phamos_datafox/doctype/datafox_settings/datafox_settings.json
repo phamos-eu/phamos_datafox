@@ -99,15 +99,15 @@
    "fieldname": "in_values",
    "fieldtype": "Data",
    "label": "Kennung für Kommen (IN)",
-   "default": "K,Kommen,1",
+   "default": "K",
    "description": "Kommagetrennt, Groß-/Kleinschreibung egal"
   },
   {
    "fieldname": "out_values",
    "fieldtype": "Data",
    "label": "Kennung für Gehen (OUT)",
-   "default": "G,Gehen,2",
-   "description": "Unbekannte Kennungen werden ohne Log Type gebucht"
+   "default": "G",
+   "description": "Andere Kennungen werden als Fehler protokolliert und nicht gebucht"
   },
   {
    "fieldname": "log_other_records",

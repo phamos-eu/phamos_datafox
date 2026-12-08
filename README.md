@@ -45,6 +45,7 @@ Die kurzen Aliase sind nötig, weil das Terminal für die Sende-URI höchstens 6
 
 ## Verhalten
 
+- Gebucht werden nur Kommen (Kennung `K`) und Gehen (Kennung `G`), wie im Setup „EVO 3.5 PZE Mifare“. Jede andere Kennung, etwa für Pause, landet als *Fehler* im Log und wird nicht gebucht.
 - Jede Buchung landet zuerst in **Datafox Booking Log**. Doppelt gesendete Datensätze werden am Inhalt erkannt und nur quittiert.
 - Klappt die Zuordnung nicht, etwa wegen eines unbekannten Ausweises, wird die Buchung trotzdem quittiert, damit das Terminal nicht hängen bleibt. Der Log steht dann auf *Fehler* und lässt sich mit *Erneut verarbeiten* nachholen.
 - Ist die App nicht aktiviert, antwortet der Endpunkt mit 503. Das Terminal behält seine Buchungen dann und sendet sie später.
@@ -52,4 +53,3 @@ Die kurzen Aliase sind nötig, weil das Terminal für die Sende-URI höchstens 6
 ## Noch am Gerät zu prüfen
 
 - Das genaue Dateiformat der Listen-Datei (Trennzeichen, Kopfzeile) gegen Kapitel 2.2.3.2.19 und Anhang A der Datafox-Protokoll-Doku abgleichen. Trennzeichen und Kopfzeile lassen sich in den Datafox Settings umstellen.
-- Die Werte der Kennung für Kommen und Gehen im Setup nachsehen und in den Datafox Settings eintragen.
