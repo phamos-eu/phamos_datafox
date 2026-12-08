@@ -12,6 +12,7 @@ Basic authentication (firmware 04.03.16 or newer).
 
 from __future__ import annotations
 
+import hmac
 import json
 
 import frappe
@@ -32,6 +33,27 @@ from phamos_datafox.datafox_protocol import (
 LIST_PATH = "/api/method/dfxl"
 
 
+def _authorize(settings):
+	"""Terminals can't answer a login challenge, so the endpoints allow guests.
+
+	They are protected by the access token from Datafox Settings, which the
+	terminal sends as ?k=<token> in its URI. Work then runs as the configured
+	user so that Employee Checkins pass permission checks.
+	"""
+	token = settings.get_password("access_token", raise_exception=False) if settings.access_token else None
+	given = frappe.local.form_dict.get("k") or ""
+	if not token or not hmac.compare_digest(str(given), str(token)):
+		return False
+	if frappe.session.user == "Guest":
+		frappe.set_user(settings.run_as_user or "Administrator")
+	return True
+
+
+def _list_path(settings):
+	token = settings.get_password("access_token", raise_exception=False) if settings.access_token else ""
+	return f"{LIST_PATH}?k={token}" if token else LIST_PATH
+
+
 def _text(body: str, status: int = 200) -> Response:
 	return Response(body, status=status, mimetype="text/plain", content_type="text/plain; charset=utf-8")
 
@@ -40,12 +62,15 @@ def _settings():
 	return frappe.get_cached_doc("Datafox Settings")
 
 
-@frappe.whitelist(methods=["POST", "GET"])
+@frappe.whitelist(methods=["POST", "GET"], allow_guest=True)
 def push():
 	"""Receive one record from a terminal and answer in Datafox format."""
 	settings = _settings()
 	form = dict(frappe.local.form_dict)
 	form.pop("cmd", None)
+	form.pop("k", None)
+	if not _authorize(settings):
+		return _text("forbidden", status=403)
 
 	table, columns = parse_record(form)
 	_note_contact(form, table)
@@ -74,7 +99,7 @@ def push():
 	if terminal and settings.push_personnel_list:
 		sent = frappe.db.get_value("Datafox Terminal", terminal, "list_version_sent") or 0
 		if sent < (settings.list_version or 0):
-			instructions.append(setup_list_instruction(settings.list_name, LIST_PATH))
+			instructions.append(setup_list_instruction(settings.list_name, _list_path(settings)))
 			frappe.db.set_value(
 				"Datafox Terminal",
 				terminal,
@@ -86,10 +111,12 @@ def push():
 	return _text(build_response(instructions))
 
 
-@frappe.whitelist(methods=["GET", "POST"])
+@frappe.whitelist(methods=["GET", "POST"], allow_guest=True)
 def personnel_list():
 	"""Return the personnel list (ID = badge number, Name) as a list file."""
 	settings = _settings()
+	if not _authorize(settings):
+		return _text("forbidden", status=403)
 	filters = {"attendance_device_id": ["is", "set"]}
 	if settings.only_active_employees:
 		filters["status"] = "Active"
@@ -115,7 +142,7 @@ def personnel_list():
 
 def _note_contact(form, table):
 	"""Remember the last request on Datafox Settings, to see that terminals get through."""
-	shown = {k: v for k, v in form.items() if k != "df_api"}
+	shown = {k: v for k, v in form.items() if k not in ("df_api", "k")}
 	frappe.db.set_single_value(
 		"Datafox Settings",
 		{

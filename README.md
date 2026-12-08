@@ -18,7 +18,7 @@ Auf Frappe Cloud: App in der Bench-Gruppe hinzufügen und auf der Site installie
 
 ## Einrichtung in ERPNext
 
-1. Einen eigenen Benutzer anlegen, zum Beispiel `datafox@…`, mit der Rolle *HR User*, und für ihn API-Key und -Secret erzeugen.
+1. In **Datafox Settings** einen *Zugangs-Token* setzen (zufällig, ca. 24 Zeichen) und optional *Buchen als Benutzer* wählen. Basic Auth geht nicht: Frappe schickt keine Login-Aufforderung, und das Terminal sendet seine Zugangsdaten erst nach einer.
 2. Bei jedem Mitarbeiter die Ausweisnummer in *Attendance Device ID* eintragen.
 3. **Datafox Settings** öffnen, die Feldnamen prüfen (Standard: Setup „EVO 3.5 PZE Mifare“) und *Aktiviert* setzen.
 
@@ -28,8 +28,8 @@ Auf Frappe Cloud: App in der Bench-Gruppe hinzufügen und auf der Site installie
 |---|---|
 | Kommunikation | HTTP, Level 1, Methode POST |
 | Server | `https://<site>.frappe.cloud` (Port 443) |
-| URI Senden | `/api/method/dfx` |
-| HTTP Basic Auth | Benutzer = API-Key, Passwort = API-Secret |
+| URI Senden | `/api/method/dfx?k=<Zugangs-Token>` (max. 63 Zeichen) |
+| DNS | `com.dns[0].ip` auf den Router setzen, 0.0.0.0 löst nichts auf |
 | Liste | `PersonalstammPZE` mit den Spalten `ID` (Ausweisnummer) und `Name` |
 
 Für HTTPS braucht das Terminal eventuell das Root-Zertifikat der Site (Frappe Cloud: Let's Encrypt, *ISRG Root X1*) im PEM-Format. Es wird über Datafox Studio unter *Konfiguration → Zertifikate übertragen* aufgespielt; danach das Terminal neu starten. Unterstützt werden TLS 1.1 und 1.2.

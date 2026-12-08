@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-12-08 11:00:00.000000",
- "modified": "2026-12-08 11:45:00.000000",
+ "modified": "2026-12-08 13:50:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -55,6 +55,19 @@
    "label": "Unternehmen",
    "options": "Company",
    "description": "Leer = alle Unternehmen"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Zugangs-Token",
+   "description": "Das Terminal hängt ihn als ?k=<Token> an seine URI an, z. B. POST /api/method/dfx?k=… (URI max. 63 Zeichen). Ohne Token nimmt der Endpunkt nichts an."
+  },
+  {
+   "fieldname": "run_as_user",
+   "fieldtype": "Link",
+   "label": "Buchen als Benutzer",
+   "options": "User",
+   "description": "Unter diesem Benutzer werden die Employee Checkins angelegt. Leer = Administrator."
   },
   {
    "fieldname": "section_booking",
@@ -229,6 +242,8 @@
  "field_order": [
   "enabled",
   "company",
+  "access_token",
+  "run_as_user",
   "section_booking",
   "booking_table",
   "badge_field",
