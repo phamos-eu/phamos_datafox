@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 11:00:00.000000",
+ "modified": "2026-12-08 11:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Phamos Datafox",
+ "name": "Datafox Settings",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "links": [],
+ "row_format": "Dynamic",
+ "issingle": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 0,
+   "report": 0,
+   "export": 0,
+   "share": 0
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 0,
+   "report": 0,
+   "export": 0,
+   "share": 0
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Aktiviert",
+   "default": "0",
+   "description": "Solange aus, quittiert der Endpunkt nichts und die Terminals behalten ihre Buchungen."
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Unternehmen",
+   "options": "Company",
+   "description": "Leer = alle Unternehmen"
+  },
+  {
+   "fieldname": "section_booking",
+   "fieldtype": "Section Break",
+   "label": "Buchungen (Terminal → ERPNext)"
+  },
+  {
+   "fieldname": "booking_table",
+   "fieldtype": "Data",
+   "label": "Datensatz-Name",
+   "default": "PZE_Daten_4_3",
+   "reqd": 1,
+   "description": "Name des Datensatzes im Datafox-Setup (df_table)"
+  },
+  {
+   "fieldname": "badge_field",
+   "fieldtype": "Data",
+   "label": "Feld Ausweisnummer",
+   "default": "Ausweis_NR",
+   "reqd": 1,
+   "description": "Wird mit dem Feld Attendance Device ID am Mitarbeiter abgeglichen"
+  },
+  {
+   "fieldname": "time_field",
+   "fieldtype": "Data",
+   "label": "Feld Zeitstempel",
+   "default": "Datum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kennung_field",
+   "fieldtype": "Data",
+   "label": "Feld Kennung",
+   "default": "Kennung",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_kennung",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "in_values",
+   "fieldtype": "Data",
+   "label": "Kennung für Kommen (IN)",
+   "default": "K,Kommen,1",
+   "description": "Kommagetrennt, Groß-/Kleinschreibung egal"
+  },
+  {
+   "fieldname": "out_values",
+   "fieldtype": "Data",
+   "label": "Kennung für Gehen (OUT)",
+   "default": "G,Gehen,2",
+   "description": "Unbekannte Kennungen werden ohne Log Type gebucht"
+  },
+  {
+   "fieldname": "log_other_records",
+   "fieldtype": "Check",
+   "label": "Andere Datensätze protokollieren",
+   "default": "0",
+   "description": "Alive- und Systemmeldungen als Log ablegen (zum Debuggen)"
+  },
+  {
+   "fieldname": "section_list",
+   "fieldtype": "Section Break",
+   "label": "Personalstamm (ERPNext → Terminal)"
+  },
+  {
+   "fieldname": "push_personnel_list",
+   "fieldtype": "Check",
+   "label": "Personalstamm automatisch übertragen",
+   "default": "1",
+   "description": "Nach jeder Änderung an Mitarbeitern holen sich die Terminals die Liste beim nächsten Kontakt neu."
+  },
+  {
+   "fieldname": "only_active_employees",
+   "fieldtype": "Check",
+   "label": "Nur aktive Mitarbeiter",
+   "default": "1"
+  },
+  {
+   "fieldname": "list_name",
+   "fieldtype": "Data",
+   "label": "Listenname im Setup",
+   "default": "PersonalstammPZE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "list_id_column",
+   "fieldtype": "Data",
+   "label": "Spalte Ausweisnummer",
+   "default": "ID"
+  },
+  {
+   "fieldname": "list_name_column",
+   "fieldtype": "Data",
+   "label": "Spalte Name",
+   "default": "Name"
+  },
+  {
+   "fieldname": "column_break_list",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "list_separator",
+   "fieldtype": "Select",
+   "label": "Trennzeichen",
+   "options": "Tab\nSemikolon\nKomma",
+   "default": "Tab"
+  },
+  {
+   "fieldname": "list_header",
+   "fieldtype": "Check",
+   "label": "Kopfzeile mit Spaltennamen",
+   "default": "1"
+  },
+  {
+   "fieldname": "list_id_width",
+   "fieldtype": "Int",
+   "label": "Max. Länge Ausweisnummer",
+   "default": "15"
+  },
+  {
+   "fieldname": "list_name_width",
+   "fieldtype": "Int",
+   "label": "Max. Länge Name",
+   "default": "30"
+  },
+  {
+   "fieldname": "list_version",
+   "fieldtype": "Int",
+   "label": "Listen-Version",
+   "read_only": 1,
+   "default": "1",
+   "description": "Wird bei Änderungen an Mitarbeitern hochgezählt"
+  }
+ ],
+ "field_order": [
+  "enabled",
+  "company",
+  "section_booking",
+  "booking_table",
+  "badge_field",
+  "time_field",
+  "kennung_field",
+  "column_break_kennung",
+  "in_values",
+  "out_values",
+  "log_other_records",
+  "section_list",
+  "push_personnel_list",
+  "only_active_employees",
+  "list_name",
+  "list_id_column",
+  "list_name_column",
+  "column_break_list",
+  "list_separator",
+  "list_header",
+  "list_id_width",
+  "list_name_width",
+  "list_version"
+ ]
+}
