@@ -40,22 +40,28 @@ def _authorize(settings):
 	terminal sends as ?k=<token> in its URI. Work then runs as the configured
 	user so that Employee Checkins pass permission checks.
 	"""
+	if frappe.session.user != "Guest":
+		# API key/secret sent as header (header.extensions on the device).
+		return bool(set(frappe.get_roles()) & {"System Manager", "HR Manager", "HR User"})
 	token = settings.get_password("access_token", raise_exception=False) if settings.access_token else None
-	given = frappe.local.form_dict.get("k") or ""
+	given = frappe.local.form_dict.get("k") or (frappe.request.args.get("k") if frappe.request else "") or ""
 	if not token or not hmac.compare_digest(str(given), str(token)):
 		return False
-	if frappe.session.user == "Guest":
-		frappe.set_user(settings.run_as_user or "Administrator")
+	frappe.set_user(settings.run_as_user or "Administrator")
 	return True
 
 
 def _list_path(settings):
 	token = settings.get_password("access_token", raise_exception=False) if settings.access_token else ""
-	return f"{LIST_PATH}?k={token}" if token else LIST_PATH
+	return f"{LIST_PATH}?k={token}" if token else LIST_PATH  # encoded in setup_list_instruction
 
 
-def _text(body: str, status: int = 200) -> Response:
-	return Response(body, status=status, mimetype="text/plain", content_type="text/plain; charset=utf-8")
+# Datafox expects form-urlencoded answers in ISO-8859-1 (Datenprotokoll, Level 1).
+ACK_CONTENT_TYPE = "application/x-www-form-urlencoded; charset=iso-8859-1"
+
+
+def _text(body: str, status: int = 200, content_type: str = ACK_CONTENT_TYPE) -> Response:
+	return Response(body.encode("iso-8859-1", errors="replace"), status=status, content_type=content_type)
 
 
 def _settings():

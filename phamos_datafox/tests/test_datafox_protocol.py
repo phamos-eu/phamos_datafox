@@ -61,6 +61,8 @@ class TestDatafoxProtocol(unittest.TestCase):
 		self.assertEqual(
 			build_response([instr]), "df_api=1&df_setup_list=PersonalstammPZE,/api/method/dfxl"
 		)
+		with_token = setup_list_instruction("PersonalstammPZE", "/api/method/dfxl?k=ab&c")
+		self.assertEqual(with_token, "df_setup_list=PersonalstammPZE,/api/method/dfxl%3Fk%3Dab%26c")
 
 
 if __name__ == "__main__":

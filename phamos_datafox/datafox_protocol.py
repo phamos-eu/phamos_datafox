@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 from datetime import datetime
+from urllib.parse import quote
 
 ACK = "df_api=1"
 COL_PREFIX = "df_col_"
@@ -125,5 +126,9 @@ def build_response(instructions: list[str] | None = None, ack: bool = True) -> s
 
 
 def setup_list_instruction(list_name: str, path: str) -> str:
-	"""Instruction that makes the terminal fetch a setup list from this host."""
-	return f"df_setup_list={list_name},{path}"
+	"""Instruction that makes the terminal fetch a setup list from this host.
+
+	The answer is form-urlencoded, so ?, = and & inside the path are escaped
+	(Datafox escapes them as %3f, %3d and %26 in df_msg as well).
+	"""
+	return f"df_setup_list={quote(list_name, safe='')},{quote(path, safe='/')}"
