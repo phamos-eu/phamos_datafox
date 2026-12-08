@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-12-08 11:00:00.000000",
- "modified": "2026-12-08 11:00:00.000000",
+ "modified": "2026-12-08 11:45:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -189,6 +189,41 @@
    "read_only": 1,
    "default": "1",
    "description": "Wird bei Änderungen an Mitarbeitern hochgezählt"
+  },
+  {
+   "fieldname": "section_contact",
+   "fieldtype": "Section Break",
+   "label": "Letzter Kontakt",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "last_contact_on",
+   "fieldtype": "Datetime",
+   "label": "Zeitpunkt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_contact_ip",
+   "fieldtype": "Data",
+   "label": "IP",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_contact_table",
+   "fieldtype": "Data",
+   "label": "Datensatz (df_table)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_contact_payload",
+   "fieldtype": "Code",
+   "label": "Felder",
+   "options": "JSON",
+   "read_only": 1
   }
  ],
  "field_order": [
@@ -214,6 +249,12 @@
   "list_header",
   "list_id_width",
   "list_name_width",
-  "list_version"
+  "list_version",
+  "section_contact",
+  "last_contact_on",
+  "last_contact_ip",
+  "last_contact_table",
+  "column_break_contact",
+  "last_contact_payload"
  ]
 }

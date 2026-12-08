@@ -47,16 +47,23 @@ def push():
 	form = dict(frappe.local.form_dict)
 	form.pop("cmd", None)
 
-	if not settings.enabled:
-		# Not acknowledged: the terminal keeps its records until we are ready.
-		return _text("disabled", status=503)
+	table, columns = parse_record(form)
+	_note_contact(form, table)
 
 	if str(form.get("df_api")) != "1":
+		frappe.db.commit()
 		return _text("unsupported protocol level", status=400)
 
-	table, columns = parse_record(form)
+	if not settings.enabled:
+		# Not acknowledged: the terminal keeps its records until we are ready.
+		frappe.db.commit()
+		return _text("disabled", status=503)
+
+	# Alive and system records usually carry no serial number, so fall back to
+	# the caller's IP; a booking later fills in the real serial number.
 	serial = columns.get("df_serial") or form.get("df_serial") or ""
-	terminal = _touch_terminal(serial, columns.get("df_name"))
+	ip = frappe.local.request_ip or ""
+	terminal = _touch_terminal(serial or (f"IP {ip}" if ip else ""), columns.get("df_name"))
 
 	instructions = []
 	if table == settings.booking_table:
@@ -104,6 +111,20 @@ def personnel_list():
 		name_width=settings.list_name_width or None,
 	)
 	return _text(body)
+
+
+def _note_contact(form, table):
+	"""Remember the last request on Datafox Settings, to see that terminals get through."""
+	shown = {k: v for k, v in form.items() if k != "df_api"}
+	frappe.db.set_single_value(
+		"Datafox Settings",
+		{
+			"last_contact_on": now_datetime(),
+			"last_contact_ip": frappe.local.request_ip,
+			"last_contact_table": table or "",
+			"last_contact_payload": json.dumps(shown, ensure_ascii=False)[:2000],
+		},
+	)
 
 
 def _touch_terminal(serial: str, device_name: str | None) -> str | None:
