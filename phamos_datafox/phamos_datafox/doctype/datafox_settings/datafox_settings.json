@@ -181,7 +181,8 @@
    "fieldname": "list_header",
    "fieldtype": "Check",
    "label": "Kopfzeile mit Spaltennamen",
-   "default": "1"
+   "description": "Aus lassen: Das Terminal übernimmt eine Kopfzeile als normale Datenzeile.",
+   "default": "0"
   },
   {
    "fieldname": "list_id_width",
